@@ -1,2 +1,0 @@
-# BLOCKGEN
-Player Generator - Minecraft
