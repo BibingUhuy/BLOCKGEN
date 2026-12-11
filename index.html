@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="BLOCKGEN Player Generator - Minecraft username, UUID, skin, head command, and profile tools.">
+  <meta name="theme-color" content="#17191d">
+  <title>Player Generator — BLOCKGEN</title>
+  <link rel="icon" href="assets/images/favicon.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark topbar sticky-top">
+    <div class="container-fluid px-lg-4">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+        <span class="brand-mark"><i class="bi bi-box-fill"></i></span>
+        <span>BLOCK<span class="brand-accent">GEN</span><small class="brand-sub d-block">MINECRAFT UTILITIES</small></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <div class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <a class="nav-link active" href="#workspace">Player Tools</a>
+          <a class="nav-link" href="#about">About</a>
+          <span class="nav-status"><span class="status-dot"></span> Tools available</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container-fluid page-shell px-3 px-lg-4">
+    <section class="hero-section">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-line"></span> PLAYER UTILITIES</div>
+        <h1>Player <span>Generator</span></h1>
+        <p class="hero-copy">Create usernames, explore player profiles, preview skins, and generate Minecraft head commands.</p>
+      </div>
+      <div class="hero-chip"><i class="bi bi-shield-check"></i> Free tools · No login required</div>
+    </section>
+
+    <section id="workspace" class="workspace-grid">
+      <aside class="panel tool-panel">
+        <div class="panel-heading">
+          <div>
+            <div class="panel-kicker">WORKSPACE</div>
+            <h2>Choose a tool</h2>
+          </div>
+          <span class="panel-icon"><i class="bi bi-sliders"></i></span>
+        </div>
+
+        <div class="tool-tabs" role="tablist" aria-label="Player tools">
+          <button class="tool-tab active" data-tool="username" type="button"><i class="bi bi-person-plus"></i><span>Username</span></button>
+          <button class="tool-tab" data-tool="uuid" type="button"><i class="bi bi-fingerprint"></i><span>UUID</span></button>
+          <button class="tool-tab" data-tool="skin" type="button"><i class="bi bi-person-square"></i><span>Skin</span></button>
+          <button class="tool-tab" data-tool="head" type="button"><i class="bi bi-terminal"></i><span>Head</span></button>
+          <button class="tool-tab" data-tool="profile" type="button"><i class="bi bi-card-list"></i><span>Profile</span></button>
+        </div>
+
+        <div class="tool-content">
+          <!-- Username -->
+          <div class="tool-view active" id="view-username">
+            <div class="tool-title-row"><div><h3>Username Generator</h3><p>Create a random Minecraft-style username.</p></div><span class="tool-number">01</span></div>
+            <label class="form-label" for="usernameStyle">Name style</label>
+            <select class="form-select custom-select" id="usernameStyle">
+              <option value="balanced">Balanced</option>
+              <option value="gamer">Gamer</option>
+              <option value="clean">Clean & simple</option>
+              <option value="fantasy">Fantasy</option>
+            </select>
+            <label class="form-label mt-3" for="usernameLength">Maximum length <span class="label-value" id="lengthValue">12</span></label>
+            <input type="range" class="form-range accent-range" min="3" max="16" value="12" id="usernameLength">
+            <div class="d-flex justify-content-between range-labels"><span>3 characters</span><span>16 characters</span></div>
+            <button class="btn btn-accent w-100 mt-4" id="generateUsername"><i class="bi bi-stars me-2"></i>Generate username</button>
+          </div>
+
+          <!-- UUID -->
+          <div class="tool-view" id="view-uuid">
+            <div class="tool-title-row"><div><h3>UUID Generator & Lookup</h3><p>Generate a random UUID or look up an existing player.</p></div><span class="tool-number">02</span></div>
+            <div class="segmented-control mb-3">
+              <button type="button" class="segment active" data-uuid-mode="random">Random UUID</button>
+              <button type="button" class="segment" data-uuid-mode="lookup">Player lookup</button>
+            </div>
+            <div id="uuidRandomBox">
+              <div class="info-note"><i class="bi bi-info-circle"></i><span>Creates a random UUID v4. It is not linked to a real Minecraft account.</span></div>
+              <button class="btn btn-accent w-100 mt-3" id="generateUuid"><i class="bi bi-shuffle me-2"></i>Generate UUID</button>
+            </div>
+            <div id="uuidLookupBox" class="d-none">
+              <label class="form-label" for="uuidLookupEdition">Minecraft edition</label>
+              <select class="form-select custom-select mb-3" id="uuidLookupEdition">
+                <option value="JAVA">Java Edition</option><option value="BEDROCK">Bedrock Edition</option>
+              </select>
+              <label class="form-label" for="uuidLookupName">Minecraft username / gamertag</label>
+              <input class="form-control custom-input" id="uuidLookupName" maxlength="16" placeholder="e.g. Notch" autocomplete="off">
+              <button class="btn btn-accent w-100 mt-3" id="lookupUuid"><i class="bi bi-search me-2"></i>Find UUID</button>
+            </div>
+          </div>
+
+          <!-- Skin -->
+          <div class="tool-view" id="view-skin">
+            <div class="tool-title-row"><div><h3>Skin Viewer</h3><p>Preview a Minecraft player's skin.</p></div><span class="tool-number">03</span></div>
+            <label class="form-label" for="skinEdition">Minecraft edition</label>
+            <select class="form-select custom-select mb-3" id="skinEdition">
+              <option value="JAVA">Java Edition</option><option value="BEDROCK">Bedrock Edition</option>
+            </select>
+            <label class="form-label" for="skinPlayer">Username, gamertag, or UUID</label>
+            <input class="form-control custom-input" id="skinPlayer" placeholder="Enter player name or UUID" autocomplete="off">
+            <div class="form-hint">For Bedrock, enter the player's gamertag. UUID input works when you already have one.</div>
+            <button class="btn btn-accent w-100 mt-3" id="loadSkin"><i class="bi bi-eye me-2"></i>View skin</button>
+            <button class="btn btn-outline-soft w-100 mt-2" id="downloadSkin" disabled><i class="bi bi-download me-2"></i>Download skin PNG</button>
+          </div>
+
+          <!-- Head -->
+          <div class="tool-view" id="view-head">
+            <div class="tool-title-row"><div><h3>Player Head Command</h3><p>Generate a command for a player's head.</p></div><span class="tool-number">04</span></div>
+            <label class="form-label" for="headPlayer">Minecraft username</label>
+            <input class="form-control custom-input" id="headPlayer" maxlength="16" placeholder="Enter username" autocomplete="off">
+            <label class="form-label mt-3" for="headVersion">Command format</label>
+            <select class="form-select custom-select" id="headVersion">
+              <option value="legacy">Java 1.13–1.20.4 (NBT)</option>
+              <option value="modern">Java 1.20.5+ (component)</option>
+            </select>
+            <div class="info-note mt-3"><i class="bi bi-info-circle"></i><span>Player head commands are for Minecraft Java Edition. Bedrock uses different mechanisms.</span></div>
+            <button class="btn btn-accent w-100 mt-3" id="generateHead"><i class="bi bi-code-slash me-2"></i>Generate command</button>
+          </div>
+
+          <!-- Profile -->
+          <div class="tool-view" id="view-profile">
+            <div class="tool-title-row"><div><h3>Player Profile</h3><p>Find a public Minecraft Java or Bedrock profile.</p></div><span class="tool-number">05</span></div>
+            <label class="form-label" for="profileEdition">Minecraft edition</label>
+            <select class="form-select custom-select mb-3" id="profileEdition">
+              <option value="JAVA">Java Edition</option><option value="BEDROCK">Bedrock Edition</option>
+            </select>
+            <label class="form-label" for="profilePlayer">Username / gamertag</label>
+            <input class="form-control custom-input" id="profilePlayer" maxlength="16" placeholder="e.g. Notch" autocomplete="off">
+            <button class="btn btn-accent w-100 mt-3" id="lookupProfile"><i class="bi bi-search me-2"></i>Search profile</button>
+            <div class="form-hint mt-2">Profile lookup requires an internet connection and a publicly available player profile.</div>
+          </div>
+        </div>
+      </aside>
+
+      <section class="panel preview-panel">
+        <div class="panel-heading preview-heading">
+          <div><div class="panel-kicker">LIVE WORKSPACE</div><h2>Preview & output</h2></div>
+          <span class="live-label"><span class="status-dot"></span> READY</span>
+        </div>
+
+        <div class="preview-stage" id="previewStage">
+          <div class="preview-decoration decoration-one"></div><div class="preview-decoration decoration-two"></div>
+          <div class="empty-preview" id="emptyPreview">
+            <div class="empty-icon"><i class="bi bi-box"></i></div>
+            <h3>Your workspace is ready</h3>
+            <p>Choose a tool and generate something to see the result here.</p>
+          </div>
+          <div class="result-view d-none" id="resultView">
+            <div class="result-topline"><span id="resultCategory">GENERATED RESULT</span><span class="result-badge"><i class="bi bi-check-circle-fill"></i> Completed</span></div>
+            <div id="resultContent"></div>
+          </div>
+        </div>
+
+        <div class="output-section">
+          <div class="output-header"><div><div class="panel-kicker">OUTPUT</div><h3>Generated data</h3></div><button class="btn btn-copy" id="copyOutput" disabled><i class="bi bi-copy me-2"></i>Copy</button></div>
+          <div class="output-box"><pre id="outputText">Your generated result will appear here...</pre></div>
+          <div class="output-footer"><span id="outputHint"><i class="bi bi-lightning-charge me-1"></i>Ready when you are</span><button class="text-button" id="clearOutput">Clear output</button></div>
+        </div>
+      </section>
+    </section>
+
+    <section class="feature-strip" id="about">
+      <div><span class="feature-icon"><i class="bi bi-lightning-charge"></i></span><div><strong>Fast & lightweight</strong><small>Runs directly in your browser.</small></div></div>
+      <div><span class="feature-icon"><i class="bi bi-shield-check"></i></span><div><strong>No account required</strong><small>Use the tools without signing in.</small></div></div>
+      <div><span class="feature-icon"><i class="bi bi-phone"></i></span><div><strong>Responsive workspace</strong><small>Designed for desktop and mobile.</small></div></div>
+    </section>
+    <footer class="site-footer"><span>© <span id="year"></span> <strong>BLOCKGEN</strong>. Built for Minecraft players.</span><span>Not affiliated with Mojang or Microsoft.</span></footer>
+  </main>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="appToast" class="toast custom-toast" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex"><div class="toast-body" id="toastMessage">Copied!</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
